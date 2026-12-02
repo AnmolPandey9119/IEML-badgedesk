@@ -36,11 +36,20 @@ class EditionUpdate(BaseModel):
     co_located_with: str = Field("", max_length=200)
     badge_tag: str = Field("", max_length=60)
     email_note: str = Field("", max_length=1000)
+    # Mart Owner form add-on -- its own dates / timing / last submission date.
+    owner_start_date: Optional[date] = None
+    owner_end_date: Optional[date] = None
+    owner_timing: str = Field("", max_length=60)
+    owner_deadline: Optional[date] = None
 
     @model_validator(mode="after")
     def _dates_in_order(self):
         if self.end_date < self.start_date:
             raise ValueError("end_date cannot be before start_date")
+        if bool(self.owner_start_date) != bool(self.owner_end_date):
+            raise ValueError("Mart Owner dates: fill both the first and last day, or leave both empty")
+        if self.owner_start_date and self.owner_end_date < self.owner_start_date:
+            raise ValueError("owner_end_date cannot be before owner_start_date")
         return self
 
 
@@ -58,7 +67,7 @@ async def get_edition(response: Response):
 @router.put("")
 async def update_edition(payload: EditionUpdate, master: str = Depends(get_current_master)):
     data = payload.model_dump()
-    for key in ("event_name", "timing", "venue", "co_located_with", "badge_tag", "email_note"):
+    for key in ("event_name", "timing", "venue", "co_located_with", "badge_tag", "email_note", "owner_timing"):
         data[key] = data[key].strip()
     return edition_store.save_edition(data, updated_by=master)
 

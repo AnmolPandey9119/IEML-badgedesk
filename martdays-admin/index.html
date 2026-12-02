@@ -7,8 +7,14 @@
   <title>Mart Days Admin — Edition Settings</title>
   <link rel="icon" type="image/png" href="assets/ieml-logo.png" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    /* Apply the saved light/dark choice before first paint (no flash). */
+    try { var t = localStorage.getItem("martdays_admin_theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
 </head>
 <body>
+
+  <button id="theme-toggle-login" class="btn ghost small theme-toggle theme-toggle-float" type="button" aria-label="Switch light / dark theme"></button>
 
   <!-- ============ LOGIN ============ -->
   <main id="login-view" class="center-wrap">
@@ -29,7 +35,7 @@
   <div id="app-view" hidden>
     <header class="topbar">
       <div class="brand"><img src="assets/ieml-logo.png" alt="" /><span>Mart Days Admin</span></div>
-      <div class="top-right"><span id="who" class="muted"></span><button id="logout-btn" class="btn ghost small" type="button">Sign out</button></div>
+      <div class="top-right"><span id="who" class="muted"></span><button id="theme-toggle" class="btn ghost small theme-toggle" type="button" aria-label="Switch light / dark theme"></button><button id="logout-btn" class="btn ghost small" type="button">Sign out</button></div>
     </header>
 
     <main class="page">
@@ -90,10 +96,36 @@
           </div>
         </div>
 
+        <div class="addon">
+          <h3>Mart Owner form <span class="addon-tag">Add-on</span></h3>
+          <p class="hint">The Mart Owner form has its own dates, timing and last submission date. Anything left empty falls back to the buyer dates / timing above (the last submission date line is hidden if empty). Venue is shared.</p>
+          <div class="grid">
+            <div>
+              <label for="owner_start_date">Owner form — first day</label>
+              <input id="owner_start_date" type="date" />
+            </div>
+            <div>
+              <label for="owner_end_date">Owner form — last day</label>
+              <input id="owner_end_date" type="date" />
+            </div>
+            <div class="span2">
+              <p class="hint preview-line">Owner form will show: <strong id="owner_dates_preview">—</strong></p>
+            </div>
+            <div>
+              <label for="owner_timing">Owner form — timing</label>
+              <input id="owner_timing" type="text" maxlength="60" placeholder="10 AM–6 PM" />
+            </div>
+            <div>
+              <label for="owner_deadline">Last date of submission</label>
+              <input id="owner_deadline" type="date" />
+            </div>
+          </div>
+        </div>
+
         <p id="save-msg" class="msg" hidden></p>
         <div class="actions">
           <button id="save-btn" class="btn primary" type="submit">Save &amp; publish</button>
-          <span class="muted small">Registration page, e-badge page, desk and emails pick it up within ~30 seconds.</span>
+          <span class="muted small">Registration page, Mart Owner form, e-badge page, desk and emails pick it up within ~30 seconds.</span>
         </div>
       </form>
 

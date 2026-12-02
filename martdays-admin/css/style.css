@@ -3,9 +3,11 @@
   --ink: #2a1428; --muted: #7a6678; --line: #eadbe5; --bg: #fbf5f9; --card: #fff;
   --ok: #0f7b4a; --err: #b42318; --radius: 12px;
 }
+/* Dark: follows the device unless the toggle button chose a theme. */
 @media (prefers-color-scheme: dark) {
-  :root { --ink:#f3eaf2; --muted:#b3a0b1; --line:#3a2538; --bg:#190d18; --card:#241322; --brand:#d58ad0; --brand-dark:#c16bbb; --ok:#4cc38a; --err:#ff8a80; }
+  :root:not([data-theme="light"]) { --ink:#f3eaf2; --muted:#b3a0b1; --line:#3a2538; --bg:#190d18; --card:#241322; --brand:#d58ad0; --brand-dark:#c16bbb; --ok:#4cc38a; --err:#ff8a80; }
 }
+:root[data-theme="dark"] { --ink:#f3eaf2; --muted:#b3a0b1; --line:#3a2538; --bg:#190d18; --card:#241322; --brand:#d58ad0; --brand-dark:#c16bbb; --ok:#4cc38a; --err:#ff8a80; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
 [hidden] { display: none !important; }
@@ -34,7 +36,8 @@ input:focus, textarea:focus, .btn:focus-visible { outline: 2px solid var(--brand
 .preview-line { margin: -4px 0 0; font-size: .9rem; }
 .btn { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 1.5px solid transparent; cursor: pointer; }
 .btn.primary { background: var(--brand); color: #fff; }
-@media (prefers-color-scheme: dark) { .btn.primary { color: #2a1428; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #2a1428; } }
+:root[data-theme="dark"] .btn.primary { color: #2a1428; }
 .btn.primary:hover { background: var(--brand-dark); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--brand); color: var(--brand); }
@@ -48,6 +51,13 @@ input:focus, textarea:focus, .btn:focus-visible { outline: 2px solid var(--brand
 .msg.error { background: color-mix(in srgb, var(--err) 14%, transparent); color: var(--err); }
 #preview-box { margin-top: 14px; }
 #preview-frame { width: 100%; height: 440px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.theme-toggle { white-space: nowrap; }
+.theme-toggle-float { position: fixed; top: 14px; right: 14px; z-index: 5; }
+#app-view:not([hidden]) ~ .theme-toggle-float, body:has(#app-view:not([hidden])) .theme-toggle-float { display: none; }
+.addon { margin-top: 22px; padding: 16px 18px 18px; border: 1.5px dashed var(--brand); border-radius: var(--radius); }
+.addon h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.addon .hint { margin-bottom: 14px; }
+.addon-tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--brand); color: var(--card); vertical-align: middle; }
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; } .span2 { grid-column: auto; }
   .actions { flex-direction: column; align-items: stretch; }

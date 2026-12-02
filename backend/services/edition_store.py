@@ -39,7 +39,14 @@ DEFAULTS = {
     "co_located_with": "Renewable Energy India 2026 / Battery India Expo 2026",
     "badge_tag": "Mega Mart",
     "email_note": "",
+    # Mart Owner form add-on (its own dates / timing / last submission date).
+    # Empty => the owner form falls back to the buyer dates / timing.
+    "owner_start_date": None,
+    "owner_end_date": None,
+    "owner_timing": "",
+    "owner_deadline": None,
 }
+_DATE_FIELDS = ("start_date", "end_date", "owner_start_date", "owner_end_date", "owner_deadline")
 
 _EDITABLE = tuple(DEFAULTS.keys())
 _MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -80,8 +87,17 @@ def _with_derived(edition: dict) -> dict:
     out["edition_label"] = f"{ordinal(out['edition_number'])} Edition"
     out["dates_long"] = format_dates(out["start_date"], out["end_date"])
     out["dates_short"] = format_dates(out["start_date"], out["end_date"], short=True)
-    out["start_date"] = out["start_date"].isoformat()
-    out["end_date"] = out["end_date"].isoformat()
+    # ---- Mart Owner form add-on (falls back to the buyer values when not set) ----
+    o_start = out.get("owner_start_date") or out["start_date"]
+    o_end = out.get("owner_end_date") or out["end_date"]
+    out["owner_dates_short"] = format_dates(o_start, o_end, short=True)
+    out["owner_dates_long"] = format_dates(o_start, o_end)
+    out["owner_timing_display"] = out.get("owner_timing") or out.get("timing") or ""
+    deadline = out.get("owner_deadline")
+    out["owner_deadline_label"] = format_dates(deadline, deadline) if deadline else ""
+    for key in _DATE_FIELDS:
+        if out.get(key) is not None:
+            out[key] = out[key].isoformat()
     if out.get("updated_at") is not None:
         out["updated_at"] = out["updated_at"].isoformat()
     return out
@@ -108,6 +124,11 @@ def init_table() -> None:
             )
             """
         )
+        # Mart Owner form add-on columns (safe to run on an existing table)
+        cur.execute("ALTER TABLE mart_days_edition ADD COLUMN IF NOT EXISTS owner_start_date DATE")
+        cur.execute("ALTER TABLE mart_days_edition ADD COLUMN IF NOT EXISTS owner_end_date DATE")
+        cur.execute("ALTER TABLE mart_days_edition ADD COLUMN IF NOT EXISTS owner_timing TEXT NOT NULL DEFAULT ''")
+        cur.execute("ALTER TABLE mart_days_edition ADD COLUMN IF NOT EXISTS owner_deadline DATE")
         cur.execute(
             """
             INSERT INTO mart_days_edition
@@ -117,7 +138,8 @@ def init_table() -> None:
                     %(venue)s, %(co_located_with)s, %(badge_tag)s, %(email_note)s, 'seed')
             ON CONFLICT (id) DO NOTHING
             """,
-            DEFAULTS,
+            {k: DEFAULTS[k] for k in ("edition_number", "start_date", "end_date", "event_name", "timing",
+                                      "venue", "co_located_with", "badge_tag", "email_note")},
         )
         # Registrations carry the edition they were made for, so someone who came
         # last month isn't blocked as a "duplicate" when they register again.
@@ -153,6 +175,8 @@ def save_edition(data: dict, updated_by: Optional[str] = None) -> dict:
                 end_date = %(end_date)s, event_name = %(event_name)s, timing = %(timing)s,
                 venue = %(venue)s, co_located_with = %(co_located_with)s,
                 badge_tag = %(badge_tag)s, email_note = %(email_note)s,
+                owner_start_date = %(owner_start_date)s, owner_end_date = %(owner_end_date)s,
+                owner_timing = %(owner_timing)s, owner_deadline = %(owner_deadline)s,
                 updated_at = NOW(), updated_by = %(updated_by)s
             WHERE id = 1
             """,

@@ -4,7 +4,7 @@
   var TOKEN_KEY = "martdays_admin_token";
   var $ = function (id) { return document.getElementById(id); };
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var FIELDS = ["edition_number","event_name","start_date","end_date","timing","badge_tag","co_located_with","venue","email_note"];
+  var FIELDS = ["edition_number","event_name","start_date","end_date","timing","badge_tag","co_located_with","venue","email_note","owner_start_date","owner_end_date","owner_timing","owner_deadline"];
 
   function getToken() { try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
   function setToken(t) { try { t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
@@ -57,6 +57,8 @@
     $("edition_hint").textContent = n > 0 ? "Shows as “" + ordinal(n) + " Edition”" : "";
     var s = fmtDates(parse($("start_date").value), parse($("end_date").value));
     $("dates_preview").textContent = s || "—";
+    var os = parse($("owner_start_date").value), oe = parse($("owner_end_date").value);
+    $("owner_dates_preview").textContent = (os && oe ? fmtDates(os, oe) : (s ? s + " (same as buyer)" : "—"));
   }
 
   async function load() {
@@ -81,11 +83,12 @@
   });
   $("logout-btn").addEventListener("click", logout);
 
-  ["edition_number", "start_date", "end_date"].forEach(function (id) { $(id).addEventListener("input", refreshPreview); });
+  ["edition_number", "start_date", "end_date", "owner_start_date", "owner_end_date"].forEach(function (id) { $(id).addEventListener("input", refreshPreview); });
 
   $("next-month-btn").addEventListener("click", function () {
     $("edition_number").value = (parseInt($("edition_number").value, 10) || 0) + 1;
     $("start_date").value = ""; $("end_date").value = ""; $("co_located_with").value = "";
+    $("owner_start_date").value = ""; $("owner_end_date").value = ""; $("owner_deadline").value = "";
     refreshPreview(); $("start_date").focus();
     show($("save-msg"), "Next edition started — pick the new dates and co-located show, then Save.", "");
   });
@@ -95,6 +98,8 @@
     var body = {};
     FIELDS.forEach(function (f) { body[f] = $(f).value; });
     body.edition_number = parseInt(body.edition_number, 10);
+    ["owner_start_date", "owner_end_date", "owner_deadline"].forEach(function (f) { body[f] = body[f] || null; });
+    if (!!body.owner_start_date !== !!body.owner_end_date) { show($("save-msg"), "Mart Owner dates: fill both the first and last day, or leave both empty.", "error"); return; }
     if (!body.edition_number || !body.start_date || !body.end_date) { show($("save-msg"), "Edition number and both dates are required.", "error"); return; }
     $("save-btn").disabled = true;
     try {
@@ -130,6 +135,25 @@
     catch (err) { show($("wa-msg"), err.message, "error"); }
     finally { $("wa-btn").disabled = false; }
   });
+
+  /* ---- Light / dark theme toggle (remembered in this browser) ---- */
+  function currentTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function paintToggle() {
+    var label = currentTheme() === "dark" ? "☀ Light mode" : "☾ Dark mode";
+    ["theme-toggle", "theme-toggle-login"].forEach(function (id) { var b = $(id); if (b) b.textContent = label; });
+  }
+  function toggleTheme() {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("martdays_admin_theme", next); } catch (e) {}
+    paintToggle();
+  }
+  ["theme-toggle", "theme-toggle-login"].forEach(function (id) { $(id).addEventListener("click", toggleTheme); });
+  paintToggle();
 
   if (getToken()) showApp(""); 
 })();
