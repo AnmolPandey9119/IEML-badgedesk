@@ -1,7 +1,7 @@
 /* ==========================================================
    IEML Mart Sourcing Days — Public Registration Form
-   Theme: taken from the "30th Mart Sourcing Days" poster —
-   warm cream paper, rust-brown band, deep forest green and
+   Theme: taken from the "32nd Mart Sourcing Days" poster —
+   warm ivory paper, deep plum band, rich purple and
    golden amber, with a bold condensed display face (like
    "DAY TO GO") and a clean rounded sans for the working form.
    Pure CSS restyle — IDs, names and structure used by app.js
@@ -9,34 +9,34 @@
    ========================================================== */
 
    :root {
-    --cream: #fdf6ea;
-    --sand: #f4e7d1;
-    --sand-deep: #ead7b8;
+    --cream: #fdf8f2;
+    --sand: #f5eaf1;
+    --sand-deep: #e6d1e0;
   
-    --brown: #4b2210;
-    --brown-soft: #7a4a2e;
-    --rust: #a2401e;
-    --rust-dark: #7c2d14;
-    --rust-deep: #5a1f0d;
+    --brown: #3b0f3d;
+    --brown-soft: #7a4a78;
+    --rust: #8e2a82;
+    --rust-dark: #5e1558;
+    --rust-deep: #430d40;
   
-    --green: #1f4d33;
-    --green-dark: #143723;
-    --green-soft: rgba(31, 77, 51, 0.09);
+    --green: #5b1456;
+    --green-dark: #3d0d3a;
+    --green-soft: rgba(91, 20, 86, 0.09);
   
-    --gold: #c98a1b;
-    --gold-bright: #e4a82e;
-    --gold-soft: #f3cf82;
+    --gold: #c9971f;
+    --gold-bright: #f0be3c;
+    --gold-soft: #f7dc92;
   
     --danger: #b3261e;
   
     --card-bg: #fffdf9;
-    --border: #eadfcd;
-    --ink: #2b1a11;
-    --ink-muted: #85705f;
+    --border: #eadbe5;
+    --ink: #2a1428;
+    --ink-muted: #86708a;
   
     --radius: 16px;
     --radius-sm: 12px;
-    --shadow: 0 2px 6px rgba(90, 31, 13, 0.06), 0 18px 40px rgba(90, 31, 13, 0.12);
+    --shadow: 0 2px 6px rgba(67, 13, 64, 0.06), 0 18px 40px rgba(67, 13, 64, 0.12);
   
     --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
     --sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -71,8 +71,8 @@
     padding: 28px 20px calc(32px + env(safe-area-inset-bottom));
     padding-top: calc(28px + env(safe-area-inset-top));
     background:
-      radial-gradient(circle at 105% -5%, rgba(228, 168, 46, 0.28) 0, rgba(228, 168, 46, 0) 42%),
-      radial-gradient(circle at -10% 108%, rgba(162, 64, 30, 0.16) 0, rgba(162, 64, 30, 0) 46%),
+      radial-gradient(circle at 105% -5%, rgba(240, 190, 60, 0.28) 0, rgba(240, 190, 60, 0) 42%),
+      radial-gradient(circle at -10% 108%, rgba(142, 42, 130, 0.16) 0, rgba(142, 42, 130, 0) 46%),
       linear-gradient(170deg, #fff9ee 0%, var(--sand) 100%);
   }
   
@@ -83,10 +83,10 @@
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
-    border: 1.5px solid rgba(201, 138, 27, 0.35);
+    border: 1.5px solid rgba(201, 151, 31, 0.35);
   }
   .identity::before { width: 380px; height: 380px; top: -190px; right: -150px; }
-  .identity::after  { width: 260px; height: 260px; top: -110px; right: -70px; border-color: rgba(201, 138, 27, 0.25); }
+  .identity::after  { width: 260px; height: 260px; top: -110px; right: -70px; border-color: rgba(201, 151, 31, 0.25); }
   
   .identity-dots {
     position: absolute;
@@ -94,7 +94,7 @@
     right: 8px;
     width: 150px;
     height: 150px;
-    background-image: radial-gradient(rgba(201, 138, 27, 0.55) 1.6px, transparent 1.6px);
+    background-image: radial-gradient(rgba(201, 151, 31, 0.55) 1.6px, transparent 1.6px);
     background-size: 14px 14px;
     -webkit-mask-image: radial-gradient(circle at top right, #000 30%, transparent 72%);
     mask-image: radial-gradient(circle at top right, #000 30%, transparent 72%);
@@ -113,7 +113,7 @@
     display: block;
     margin: 0 0 18px;
     object-fit: contain;
-    filter: drop-shadow(0 4px 8px rgba(90, 31, 13, 0.15));
+    filter: drop-shadow(0 4px 8px rgba(67, 13, 64, 0.15));
   }
   
   .identity-eyebrow {
@@ -149,7 +149,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    box-shadow: 0 4px 12px rgba(201, 138, 27, 0.35);
+    box-shadow: 0 4px 12px rgba(201, 151, 31, 0.35);
   }
   
   /* "MART" big italic green + "SOURCING DAYS" brown, like the poster */
@@ -192,7 +192,7 @@
     border-radius: var(--radius);
     background: linear-gradient(135deg, var(--rust) 0%, var(--rust-dark) 100%);
     color: #fff;
-    box-shadow: 0 12px 26px rgba(124, 45, 20, 0.28);
+    box-shadow: 0 12px 26px rgba(94, 21, 88, 0.28);
     position: relative;
     overflow: hidden;
   }
@@ -294,7 +294,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 0 3px rgba(31, 77, 51, 0.15);
+    box-shadow: 0 0 0 3px rgba(91, 20, 86, 0.15);
   }
   
   /* Green "free entry" strip — the poster's bottom-right badge */
@@ -309,7 +309,7 @@
     color: #fff;
     font-size: 0.78rem;
     font-weight: 600;
-    box-shadow: 0 8px 18px rgba(20, 55, 35, 0.28);
+    box-shadow: 0 8px 18px rgba(61, 13, 58, 0.28);
   }
   .identity-footer::before {
     content: "★";
@@ -380,8 +380,8 @@
     padding-left: calc(16px + env(safe-area-inset-left));
     padding-right: calc(16px + env(safe-area-inset-right));
     background:
-      radial-gradient(circle at 100% 0%, rgba(228, 168, 46, 0.14) 0, rgba(228, 168, 46, 0) 38%),
-      radial-gradient(circle at 0% 100%, rgba(31, 77, 51, 0.08) 0, rgba(31, 77, 51, 0) 40%),
+      radial-gradient(circle at 100% 0%, rgba(240, 190, 60, 0.14) 0, rgba(240, 190, 60, 0) 38%),
+      radial-gradient(circle at 0% 100%, rgba(91, 20, 86, 0.08) 0, rgba(91, 20, 86, 0) 40%),
       var(--cream);
   }
   
@@ -487,7 +487,7 @@
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
   }
   
-  input::placeholder { color: #bfae9d; }
+  input::placeholder { color: #bfa9bd; }
   
   input:hover:not(:disabled), select:hover:not(:disabled) { border-color: var(--sand-deep); background: #fffdf8; }
   
@@ -503,7 +503,7 @@
     outline: none;
     border-color: var(--green);
     background: #fff;
-    box-shadow: 0 0 0 4px rgba(31, 77, 51, 0.13);
+    box-shadow: 0 0 0 4px rgba(91, 20, 86, 0.13);
   }
   
   input:disabled, select:disabled {
@@ -561,9 +561,9 @@
   
   .btn-primary {
     position: relative;
-    background: linear-gradient(180deg, #266443 0%, var(--green-dark) 100%);
+    background: linear-gradient(180deg, #7a2a70 0%, var(--green-dark) 100%);
     color: #fff;
-    box-shadow: 0 0 0 2px var(--gold-bright), 0 10px 22px rgba(20, 55, 35, 0.35);
+    box-shadow: 0 0 0 2px var(--gold-bright), 0 10px 22px rgba(61, 13, 58, 0.35);
   }
   
   .btn-primary:not(:disabled)::after {
@@ -577,7 +577,7 @@
     transition: transform 0.2s ease;
   }
   
-  .btn-primary:hover { filter: brightness(1.12); box-shadow: 0 0 0 2px var(--gold-bright), 0 14px 28px rgba(20, 55, 35, 0.4); }
+  .btn-primary:hover { filter: brightness(1.12); box-shadow: 0 0 0 2px var(--gold-bright), 0 14px 28px rgba(61, 13, 58, 0.4); }
   .btn-primary:hover::after { transform: translateX(5px); }
   .btn-primary:active { transform: translateY(1px); }
   
@@ -670,7 +670,7 @@
     background: linear-gradient(135deg, var(--rust) 0%, var(--rust-dark) 100%);
     border-color: var(--rust-dark);
     color: #fff;
-    box-shadow: 0 8px 18px rgba(124, 45, 20, 0.3), inset 0 -3px 0 var(--gold-bright);
+    box-shadow: 0 8px 18px rgba(94, 21, 88, 0.3), inset 0 -3px 0 var(--gold-bright);
   }
   
   .buyer-toggle input[type="radio"]:focus-visible + .buyer-toggle-opt {
@@ -747,10 +747,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #266443, var(--green-dark));
+    background: linear-gradient(135deg, #7a2a70, var(--green-dark));
     color: #fff;
     font-size: 0;           /* hides the old emoji, tick is drawn below */
-    box-shadow: 0 0 0 5px var(--gold-soft), 0 12px 24px rgba(20, 55, 35, 0.3);
+    box-shadow: 0 0 0 5px var(--gold-soft), 0 12px 24px rgba(61, 13, 58, 0.3);
     animation: pop 0.5s cubic-bezier(.2, 1.4, .4, 1) both;
   }
   .success-icon::before {
@@ -835,7 +835,7 @@
   
     .card {
       border-radius: 20px;
-      box-shadow: 0 6px 14px rgba(90, 31, 13, 0.1), 0 20px 36px rgba(90, 31, 13, 0.16);
+      box-shadow: 0 6px 14px rgba(67, 13, 64, 0.1), 0 20px 36px rgba(67, 13, 64, 0.16);
       padding: 28px 18px 24px;
     }
   }
