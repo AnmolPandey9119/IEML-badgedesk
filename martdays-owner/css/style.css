@@ -934,3 +934,23 @@
 }
 .terms ol { margin: 0; padding-left: 20px; color: var(--brown); font-size: 0.86rem; line-height: 1.6; }
 .terms li + li { margin-top: 4px; }
+
+.identity-edition {
+  margin: 4px 0 2px;
+  font-family: var(--display); font-weight: 700; font-size: 1.5rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust);
+}
+.owner-location { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.5; color: #fff; }
+.stall-offer {
+  margin-top: 18px; padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: #fff8ea; border: 1.5px solid var(--gold);
+  color: var(--brown); font-size: 0.86rem; line-height: 1.55;
+}
+.stall-offer h3 {
+  margin: 0 0 6px; font-family: var(--display); font-size: 1.35rem; line-height: 1.15;
+  letter-spacing: 0.03em; text-transform: uppercase; color: var(--rust-dark);
+}
+.stall-offer p { margin: 0; }
+.stall-offer ul { margin: 8px 0; padding-left: 20px; }
+.stall-note { font-size: 0.8rem; font-weight: 600; }
